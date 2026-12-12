@@ -72,3 +72,4 @@ html[data-dark=true] {
   --inverse: oklch(.23 .04 var(--hue));
   color-scheme: dark;
 }
+.notice { margin: 12px 0 0; font-size: 14px; color: var(--good); }

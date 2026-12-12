@@ -14,6 +14,17 @@ export type Result = { headline: string; summary: string; metrics: Metric[]; fin
 export type Parameters = Record<string, InputValue>
 
 export type Role = 'operator' | 'reviewer' | 'reader'
-export type Snapshot = { id: string; at: string; scenario: string; parameters: Parameters; inputs: string[]; result: Result }
+export type Snapshot = { id: string; at: string; scenario: string; parameters: Parameters; inputs: string[]; inputIds?: string[]; result: Result }
 export type Handoff = { runId: string; at: string; note: string }
-export type State = { items: Item[]; runs: Snapshot[]; handoffs: Handoff[]; role: Role }
+/** 签发时冻结的原判：原片数据集与按签发方案算出的结果，之后补点或换方案都不改动它。 */
+export type SignedVerdict = {
+  handoffAt: string
+  scenario: string
+  parameters: Parameters
+  items: Item[]
+  result: Result
+  advice?: TrainingAdvice
+}
+/** 下轮带练建议，连同判定依据一起留在复盘单上。 */
+export type TrainingAdvice = { at: string; title: string; basis: string[] }
+export type State = { items: Item[]; runs: Snapshot[]; handoffs: Handoff[]; verdicts: Record<string, SignedVerdict>; role: Role }

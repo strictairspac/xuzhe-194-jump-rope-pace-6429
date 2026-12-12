@@ -44,3 +44,8 @@
 .comparison-group th, .comparison-group td { padding: .6rem .35rem; text-align: start; vertical-align: top; overflow-wrap: anywhere; }
 .comparison-group tbody tr { border-top: 1px solid var(--line); }
 .comparison-group .pill { margin-block: .2rem; }
+
+.advice-basis { margin: 0; padding-left: 20px; display: grid; gap: 7px; font-size: 14px; color: var(--muted); }
+.advice-basis li { overflow-wrap: anywhere; }
+.metrics .metric strong[data-testid=signed-longest], .metrics .metric strong[data-testid=trial-longest] { font-size: clamp(22px, 2.4vw, 34px); }
+.result-section > h2 { font-size: 17px; color: var(--muted); margin-bottom: 9px; }
